@@ -1,10 +1,12 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
 import { EmptyState } from '@/components/EmptyState';
+import { RelationshipEditor } from '@/components/RelationshipEditor';
 import { RelationshipList } from '@/components/RelationshipList';
+import type { Relationship } from '@/data/types';
 import { archetypesById, archetypesGroupedBySet, primaryArchetypeOf } from '@/data/selectors';
 import { useLibrary } from '@/state/library';
 import { useProject } from '@/state/project';
@@ -15,8 +17,10 @@ export default function CharacterDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const character = useCharacter(id);
-  const { links, relationships, characters, removeCharacter } = useProject();
+  const { links, relationships, characters, removeCharacter, removeRelationship } = useProject();
   const { sets, archetypes, relationshipTypes } = useLibrary();
+  const [relEditorOpen, setRelEditorOpen] = useState(false);
+  const [editingRelationship, setEditingRelationship] = useState<Relationship | null>(null);
 
   const byId = useMemo(() => archetypesById(archetypes), [archetypes]);
   const primary = character ? primaryArchetypeOf(character.id, links, byId) : null;
@@ -108,12 +112,69 @@ export default function CharacterDetailScreen() {
         <Text style={styles.emptyLine}>No notes yet.</Text>
       )}
 
-      <Text style={styles.sectionTitle}>Relationships</Text>
+      <View style={styles.sectionRow}>
+        <Text style={styles.sectionTitle}>Relationships</Text>
+        <Pressable
+          onPress={() => {
+            setEditingRelationship(null);
+            setRelEditorOpen(true);
+          }}
+          accessibilityRole="button"
+          accessibilityLabel={`Add relationship for ${character.name}`}
+          hitSlop={spacing.sm}
+        >
+          <Text style={styles.headerAction}>+ Add</Text>
+        </Pressable>
+      </View>
       <RelationshipList
         characterId={character.id}
         relationships={relationships}
         types={relationshipTypes}
         characters={characters}
+        onPressRelationship={(relationship) => {
+          const otherId =
+            relationship.fromCharacterId === character.id
+              ? relationship.toCharacterId
+              : relationship.fromCharacterId;
+          const otherName = characters.find((c) => c.id === otherId)?.name ?? 'another character';
+          Alert.alert('Relationship', `${character.name} · ${otherName}`, [
+            {
+              text: 'Edit',
+              onPress: () => {
+                setEditingRelationship(relationship);
+                setRelEditorOpen(true);
+              },
+            },
+            {
+              text: 'Delete',
+              style: 'destructive',
+              onPress: () =>
+                Alert.alert(
+                  'Delete relationship?',
+                  `This removes the relationship between ${character.name} and ${otherName}.`,
+                  [
+                    { text: 'Cancel', style: 'cancel' },
+                    {
+                      text: 'Delete relationship',
+                      style: 'destructive',
+                      onPress: () => removeRelationship(relationship.id),
+                    },
+                  ],
+                ),
+            },
+            { text: 'Cancel', style: 'cancel' },
+          ]);
+        }}
+      />
+
+      <RelationshipEditor
+        visible={relEditorOpen}
+        characterId={character.id}
+        existing={editingRelationship}
+        onClose={() => {
+          setRelEditorOpen(false);
+          setEditingRelationship(null);
+        }}
       />
 
       <Pressable
@@ -143,6 +204,11 @@ const styles = StyleSheet.create({
     fontFamily: type.display,
     fontSize: type.size.lg,
     marginTop: spacing.lg,
+  },
+  sectionRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
   },
   archetypeGroup: { gap: spacing.xs },
   setName: { color: colors.textFaint, fontFamily: type.ui, fontSize: type.size.xs },

@@ -5,6 +5,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import { ArchetypePicker } from '@/components/ArchetypePicker';
 import { Chip } from '@/components/Chip';
 import { PortraitPicker } from '@/components/PortraitPicker';
+import { RelationshipEditor } from '@/components/RelationshipEditor';
 import { archetypesById } from '@/data/selectors';
 import type { Character } from '@/data/types';
 import { useLibrary } from '@/state/library';
@@ -37,6 +38,7 @@ export function CharacterEditor({ character }: CharacterEditorProps) {
     () => myLinks.find((l) => l.isPrimary)?.archetypeId ?? null,
   );
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [relEditorOpen, setRelEditorOpen] = useState(false);
 
   const byId = useMemo(() => archetypesById(archetypes), [archetypes]);
   const selectedChips = useMemo(
@@ -156,6 +158,15 @@ export function CharacterEditor({ character }: CharacterEditorProps) {
         accessibilityLabel="Notes"
       />
 
+      {character ? (
+        <>
+          <Text style={styles.label}>Relationships</Text>
+          <View style={styles.chips}>
+            <Chip label="+ quick-add relationship" onPress={() => setRelEditorOpen(true)} />
+          </View>
+        </>
+      ) : null}
+
       <View style={styles.actions}>
         <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.cancelButton}>
           <Text style={styles.cancelText}>Cancel</Text>
@@ -169,6 +180,15 @@ export function CharacterEditor({ character }: CharacterEditorProps) {
           <Text style={styles.saveText}>Save</Text>
         </Pressable>
       </View>
+
+      {character ? (
+        <RelationshipEditor
+          visible={relEditorOpen}
+          characterId={character.id}
+          existing={null}
+          onClose={() => setRelEditorOpen(false)}
+        />
+      ) : null}
 
       <ArchetypePicker
         visible={pickerOpen}

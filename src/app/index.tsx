@@ -1,4 +1,4 @@
-import { useFocusEffect, useRouter } from 'expo-router';
+import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -52,6 +52,20 @@ export default function ProjectsScreen() {
 
   return (
     <View style={styles.container}>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Pressable
+              onPress={() => router.push('/settings')}
+              accessibilityRole="button"
+              accessibilityLabel="Open settings"
+              hitSlop={spacing.sm}
+            >
+              <Text style={styles.headerAction}>Settings</Text>
+            </Pressable>
+          ),
+        }}
+      />
       {projects.length === 0 ? (
         <EmptyState
           title="No projects yet"
@@ -151,4 +165,5 @@ const styles = StyleSheet.create({
   },
   badgeText: { color: colors.textMuted, fontFamily: type.ui, fontSize: type.size.xs },
   more: { color: colors.textMuted, fontSize: type.size.lg, paddingHorizontal: spacing.xs },
+  headerAction: { color: colors.accent, fontFamily: type.ui, fontSize: type.size.md },
 });

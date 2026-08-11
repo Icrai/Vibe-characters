@@ -20,6 +20,7 @@ export default function RootLayout() {
         <Stack.Screen name="project/[id]/new-character" options={{ title: 'New character' }} />
         <Stack.Screen name="character/[id]/index" options={{ title: 'Character' }} />
         <Stack.Screen name="character/[id]/edit" options={{ title: 'Edit character' }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       </Stack>
     </>
   );
