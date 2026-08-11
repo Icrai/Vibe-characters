@@ -34,6 +34,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # expo-dev-client is development-only tooling (dev menu/launcher) and its
+      # expo-dev-menu-interface module fails to compile for release; a release
+      # APK should not ship it anyway.
+      - name: Remove dev-client from release build
+        run: npm uninstall expo-dev-client
+
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install
 
