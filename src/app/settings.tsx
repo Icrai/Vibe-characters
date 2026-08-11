@@ -3,11 +3,15 @@ import { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { RelationshipTypeEditor } from '@/components/RelationshipTypeEditor';
+import { ExportSection } from '@/components/settings/ExportSection';
+import { ImportSection } from '@/components/settings/ImportSection';
 import type { RelationshipType } from '@/data/types';
 import { useLibrary } from '@/state/library';
+import { useProjects } from '@/state/projects';
 import { colors, radius, spacing, type } from '@/theme/tokens';
 
 export default function SettingsScreen() {
+  const { projects, refresh: refreshProjects } = useProjects();
   const {
     relationshipTypes,
     refresh,
@@ -19,7 +23,12 @@ export default function SettingsScreen() {
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<RelationshipType | null>(null);
 
-  useFocusEffect(useCallback(() => refresh(), [refresh]));
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+      refreshProjects();
+    }, [refresh, refreshProjects]),
+  );
 
   const confirmDeleteType = (relType: RelationshipType) => {
     const usage = relationshipTypeUsageCount(relType.id);
@@ -41,6 +50,15 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ExportSection projects={projects} />
+      <ImportSection
+        projects={projects}
+        onImported={() => {
+          refreshProjects();
+          refresh();
+        }}
+      />
+
       <View style={styles.sectionRow}>
         <Text style={styles.sectionTitle}>Relationship types</Text>
         <Pressable
@@ -100,7 +118,12 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing.xxl },
-  sectionRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  sectionRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    marginTop: spacing.lg,
+  },
   sectionTitle: { color: colors.text, fontFamily: type.display, fontSize: type.size.lg },
   action: { color: colors.accent, fontFamily: type.ui, fontSize: type.size.md },
   row: {
