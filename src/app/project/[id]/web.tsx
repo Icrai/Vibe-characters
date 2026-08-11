@@ -2,7 +2,7 @@ import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-rou
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
-import { useSharedValue, withTiming } from 'react-native-reanimated';
+import { useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { EmptyState } from '@/components/EmptyState';
 import { GraphCanvas } from '@/components/graph/GraphCanvas';
@@ -22,7 +22,9 @@ export default function GraphScreen() {
   const router = useRouter();
   const { project, characters, relationships, links, open } = useProject();
   const { sets, archetypes, relationshipTypes, refresh: refreshLibrary } = useLibrary();
-  const reducedMotion = useSession((s) => s.reducedMotion);
+  const reducedMotionOverride = useSession((s) => s.reducedMotion);
+  const systemReducedMotion = useReducedMotion();
+  const reducedMotion = reducedMotionOverride || systemReducedMotion;
 
   useFocusEffect(
     useCallback(() => {
@@ -173,6 +175,12 @@ export default function GraphScreen() {
         onClearIsolate={() => setIsolateId(null)}
       />
 
+      {simulating ? (
+        <View style={styles.settling} pointerEvents="none">
+          <Text style={styles.settlingText}>settling layout…</Text>
+        </View>
+      ) : null}
+
       <View style={styles.tools} pointerEvents="box-none">
         <Pressable onPress={() => fitToScreen(true)} accessibilityRole="button" accessibilityLabel="Fit graph to screen" style={styles.tool}>
           <Text style={styles.toolText}>Fit</Text>
@@ -225,4 +233,14 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   toolText: { color: colors.textMuted, fontFamily: type.ui, fontSize: type.size.sm },
+  settling: {
+    position: 'absolute',
+    bottom: spacing.xl,
+    alignSelf: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.xs + 2,
+  },
+  settlingText: { color: colors.textFaint, fontFamily: type.ui, fontSize: type.size.xs },
 });

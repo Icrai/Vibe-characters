@@ -32,6 +32,10 @@ export const palette = {
   base: '#1e1e2e',
   mantle: '#181825',
   crust: '#11111b',
+  /** Modal backdrop — 60% black. */
+  scrim: '#00000099',
+  /** Base background at 90% opacity, for overlay bars above the canvas. */
+  baseTranslucent: '#1e1e2ee6',
 } as const;
 
 /** Accents cycled through for archetype and relationship colors. */

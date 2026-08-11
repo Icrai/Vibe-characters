@@ -100,7 +100,7 @@ export function ArchetypeEditorModal({ visible, existing, onSave, onClose }: Arc
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: '#00000099' },
+  backdrop: { flex: 1, backgroundColor: colors.scrim },
   scroll: { flex: 1 },
   cardWrap: { flexGrow: 1, justifyContent: 'center', padding: spacing.xl },
   card: {

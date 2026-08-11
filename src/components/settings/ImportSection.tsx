@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   rowLabel: { color: colors.text, fontFamily: type.ui, fontSize: type.size.md },
   backdrop: {
     flex: 1,
-    backgroundColor: '#00000099',
+    backgroundColor: colors.scrim,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.xl,

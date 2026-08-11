@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     right: 0,
     paddingTop: spacing.sm,
     gap: spacing.sm,
-    backgroundColor: colors.background + 'e6',
+    backgroundColor: colors.backgroundTranslucent,
     paddingBottom: spacing.sm,
   },
   row: { gap: spacing.sm, paddingHorizontal: spacing.md },

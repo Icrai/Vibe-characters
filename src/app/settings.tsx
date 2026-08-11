@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { RelationshipTypeEditor } from '@/components/RelationshipTypeEditor';
+import { DangerSection } from '@/components/settings/DangerSection';
 import { ExportSection } from '@/components/settings/ExportSection';
 import { ImportSection } from '@/components/settings/ImportSection';
 import type { RelationshipType } from '@/data/types';
@@ -95,6 +96,8 @@ export default function SettingsScreen() {
         </Pressable>
       ))}
       <Text style={styles.hint}>Tap a type to edit it; long-press to delete it.</Text>
+
+      <DangerSection />
 
       <RelationshipTypeEditor
         visible={editorOpen}

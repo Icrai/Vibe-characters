@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
-import type { Character, Relationship } from '@/data/types';
+import { SentencePreview } from '@/components/SentencePreview';
+import type { Relationship } from '@/data/types';
 import { useLibrary } from '@/state/library';
 import { useProject } from '@/state/project';
 import { colors, radius, spacing, type } from '@/theme/tokens';
@@ -195,40 +196,6 @@ export function RelationshipEditor({ visible, characterId, existing, onClose }: 
   );
 }
 
-function SentencePreview({
-  me,
-  other,
-  typeLabel,
-  directed,
-  outgoing,
-  onSwap,
-}: {
-  me: Character | undefined;
-  other: Character | null;
-  typeLabel: string;
-  directed: boolean;
-  outgoing: boolean;
-  onSwap?: () => void;
-}) {
-  const left = directed && !outgoing ? other?.name : me?.name;
-  const right = directed && !outgoing ? me?.name : other?.name;
-  return (
-    <Pressable
-      onPress={onSwap}
-      disabled={!onSwap}
-      accessibilityRole={onSwap ? 'button' : 'text'}
-      accessibilityLabel={onSwap ? 'Swap direction' : undefined}
-      style={styles.preview}
-    >
-      <Text style={styles.previewText}>
-        <Text style={styles.previewName}>{left ?? '…'}</Text> {typeLabel}{' '}
-        <Text style={styles.previewName}>{right ?? '…'}</Text>
-        {onSwap ? '  ⇄' : ''}
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, padding: spacing.lg, paddingTop: spacing.xxl, gap: spacing.sm },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.sm },
@@ -258,13 +225,6 @@ const styles = StyleSheet.create({
   candidatePressed: { backgroundColor: colors.surfaceRaised },
   candidateName: { color: colors.text, fontFamily: type.ui, fontSize: type.size.md },
   emptyLine: { color: colors.textFaint, fontFamily: type.ui, fontSize: type.size.sm, padding: spacing.sm },
-  preview: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
-    padding: spacing.md,
-  },
-  previewText: { color: colors.textMuted, fontFamily: type.ui, fontSize: type.size.md, textAlign: 'center' },
-  previewName: { color: colors.text, fontFamily: type.display },
   strengthRow: { flexDirection: 'row', gap: spacing.md, paddingVertical: spacing.xs },
   strengthDot: { color: colors.border, fontSize: type.size.lg },
   strengthActive: { color: colors.accent },

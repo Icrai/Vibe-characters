@@ -23,6 +23,8 @@ export const colors = {
   warning: palette.peach,
   /** Neutral node fill when a character has no primary archetype. */
   nodeNeutral: palette.overlay1,
+  scrim: palette.scrim,
+  backgroundTranslucent: palette.baseTranslucent,
 } as const;
 
 export const spacing = {
