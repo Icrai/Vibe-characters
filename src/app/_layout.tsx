@@ -24,6 +24,8 @@ export default function RootLayout() {
         <Stack.Screen name="character/[id]/edit" options={{ title: 'Edit character' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="project/[id]/web" options={{ title: 'Web' }} />
+        <Stack.Screen name="library/index" options={{ title: 'Archetype library' }} />
+        <Stack.Screen name="library/[setId]" options={{ title: 'Archetype set' }} />
       </Stack>
     </GestureHandlerRootView>
   );

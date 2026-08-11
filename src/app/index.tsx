@@ -55,14 +55,24 @@ export default function ProjectsScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <Pressable
-              onPress={() => router.push('/settings')}
-              accessibilityRole="button"
-              accessibilityLabel="Open settings"
-              hitSlop={spacing.sm}
-            >
-              <Text style={styles.headerAction}>Settings</Text>
-            </Pressable>
+            <View style={styles.headerActions}>
+              <Pressable
+                onPress={() => router.push('/library')}
+                accessibilityRole="button"
+                accessibilityLabel="Open archetype library"
+                hitSlop={spacing.sm}
+              >
+                <Text style={styles.headerAction}>Library</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/settings')}
+                accessibilityRole="button"
+                accessibilityLabel="Open settings"
+                hitSlop={spacing.sm}
+              >
+                <Text style={styles.headerAction}>Settings</Text>
+              </Pressable>
+            </View>
           ),
         }}
       />
@@ -166,4 +176,5 @@ const styles = StyleSheet.create({
   badgeText: { color: colors.textMuted, fontFamily: type.ui, fontSize: type.size.xs },
   more: { color: colors.textMuted, fontSize: type.size.lg, paddingHorizontal: spacing.xs },
   headerAction: { color: colors.accent, fontFamily: type.ui, fontSize: type.size.md },
+  headerActions: { flexDirection: 'row', gap: spacing.lg },
 });
