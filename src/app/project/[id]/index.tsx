@@ -66,7 +66,21 @@ export default function CastScreen() {
 
   return (
     <View style={styles.container}>
-      <Stack.Screen options={{ title: project?.title ?? 'Cast' }} />
+      <Stack.Screen
+        options={{
+          title: project?.title ?? 'Cast',
+          headerRight: () => (
+            <Pressable
+              onPress={() => id && router.push({ pathname: '/project/[id]/web', params: { id } })}
+              accessibilityRole="button"
+              accessibilityLabel="Open relationship web"
+              hitSlop={spacing.sm}
+            >
+              <Text style={styles.headerAction}>Web</Text>
+            </Pressable>
+          ),
+        }}
+      />
 
       <View style={styles.toolbar}>
         <TextInput
@@ -191,6 +205,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   sortText: { color: colors.textMuted, fontFamily: type.ui, fontSize: type.size.sm },
+  headerAction: { color: colors.accent, fontFamily: type.ui, fontSize: type.size.md },
   filters: { flexGrow: 0, marginBottom: spacing.sm },
   filtersContent: { gap: spacing.sm, paddingHorizontal: spacing.lg },
   list: { paddingBottom: 96, paddingTop: spacing.xs },

@@ -1,11 +1,13 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { colors, type } from '@/theme/tokens';
 
 export default function RootLayout() {
   return (
-    <>
+    <GestureHandlerRootView style={styles.root}>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -21,7 +23,12 @@ export default function RootLayout() {
         <Stack.Screen name="character/[id]/index" options={{ title: 'Character' }} />
         <Stack.Screen name="character/[id]/edit" options={{ title: 'Edit character' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="project/[id]/web" options={{ title: 'Web' }} />
       </Stack>
-    </>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});
