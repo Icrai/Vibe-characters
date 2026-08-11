@@ -37,6 +37,28 @@ Requires a normal Expo prebuild toolchain (Android SDK / Xcode). The `android/`
 and `ios/` directories are generated — run `npx expo prebuild` if you need to
 regenerate them.
 
+## Building an APK
+
+Two options:
+
+- **CI (no local toolchain needed):** run the **Build Android APK** workflow
+  (`.github/workflows/build-android.yml`) from the GitHub Actions tab — it runs
+  `expo prebuild` + `gradlew assembleRelease` and uploads the APK as a build
+  artifact. Pushing a `v*` tag additionally attaches the APK to a GitHub
+  release.
+- **Locally**, with the Android SDK installed:
+
+  ```bash
+  npm ci
+  npx expo prebuild --platform android --no-install
+  cd android && ./gradlew assembleRelease
+  # → android/app/build/outputs/apk/release/app-release.apk
+  ```
+
+The release build is signed with the generated debug keystore (the React
+Native template default), which is fine for sideloading and testing. For Play
+Store distribution you'd need to configure a real upload keystore.
+
 ## Scripts
 
 | Script | Purpose |
